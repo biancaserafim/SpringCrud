@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+	<div th:replace="cabecalho :: head"></div>
+
+	<title>Crud Manager - Adotante</title>
+</head>
+
+<body>
+	<div th:replace="menu :: menu"></div>
+
+	<div class="container my-2">
+		<h2>Adotante</h2>
+		<form action="#"
+		      method="POST"
+		      th:action="@{/adotantes/salvar}"
+		      th:object="${adotante}">
+
+			<input type="hidden" th:field="*{id}">
+
+			<div class="mb-4">
+				<input type="text"
+				       placeholder="Nome"
+				       class="form-control col-4"
+				       th:field="*{nome}"
+				       th:errorclass="is-invalid">
+				<small class="text-danger"
+				       th:if="${#fields.hasErrors('nome')}"
+				       th:errors="*{nome}"></small>
+			</div>
+
+			<div class="mb-4">
+				<input type="text"
+				       placeholder="CPF (000.000.000-00)"
+				       class="form-control col-4"
+				       th:field="*{cpf}"
+				       th:errorclass="is-invalid">
+				<small class="text-danger"
+				       th:if="${#fields.hasErrors('cpf')}"
+				       th:errors="*{cpf}"></small>
+			</div>
+
+			<div class="mb-4">
+				<input type="text"
+				       placeholder="Telefone (35 999999999)"
+				       class="form-control col-4"
+				       th:field="*{telefone}"
+				       th:errorclass="is-invalid">
+				<small class="text-danger"
+				       th:if="${#fields.hasErrors('telefone')}"
+				       th:errors="*{telefone}"></small>
+			</div>
+
+			<div class="mb-4">
+				<input type="text"
+				       placeholder="E-mail"
+				       class="form-control col-4"
+				       th:field="*{email}"
+				       th:errorclass="is-invalid">
+				<small class="text-danger"
+				       th:if="${#fields.hasErrors('email')}"
+				       th:errors="*{email}"></small>
+			</div>
+
+			<button type="submit" class="btn btn-info col-2">
+				Salvar
+			</button>
+		</form>
+		<hr>
+		<a class="btn btn-secondary" th:href="@{/adotantes}">
+			Voltar
+		</a>
+	</div>
+
+	<script>
+		$("input, select").on("input change", function () {
+			var campo = $(this).closest(".mb-4");
+			campo.find(".is-invalid").removeClass("is-invalid");
+			campo.find("small.text-danger").hide();
+		});
+	</script>
+</body>
+</html>

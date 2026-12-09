@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+	<head>
+		<div th:replace="cabecalho :: head"></div>
+		
+		<title>Crud Manager - Usuários</title>
+	</head>
+	<body>
+		<div th:replace="menu :: menu"></div>
+
+		<div class="container my-2">
+			<h1>Usuários</h1>
+			<div>				
+				<a th:href="@{/users/form}"
+				   class="btn btn-primary btn-sm mb-3 float-right">
+		   			Adicionar Usuário
+                </a>
+			</div>
+			<table class="table table-striped">
+				<thead>
+					<tr>
+						<th>Nome</th>
+						<th>Email</th>
+						<th>Gênero</th>
+						<th>Ações</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr th:each="user : ${usuariosList}">
+						<td th:text="${user.name}"></td>
+						<td th:text="${user.email}"></td>
+						<td th:text="${user.gender}"></td>
+						
+						<td class="text-nowrap">
+							<a class="btn btn-primary btn-sm"
+							   th:href="@{/users/update/{id}(id=${user.id})}">
+							   Alterar
+							</a>
+							
+							<form class="d-inline" method="post"
+							      th:action="@{/users/delete/{id}(id=${user.id})}"
+							      onsubmit="return confirm('Deseja excluir este usuário?');">
+								<button type="submit" class="btn btn-danger btn-sm">Excluir</button>
+							</form>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			<hr>
+			<a class="btn btn-secondary" th:href="@{/}">
+				Voltar
+			</a>
+		</div>
+	</body>
+</html>
