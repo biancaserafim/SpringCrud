@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+	<head>
+		<div th:replace="cabecalho :: head"></div>
+
+		<title>Crud Manager - Animais</title>
+	</head>
+	<body>
+		<div th:replace="menu :: menu"></div>
+
+		<div class="container my-2">
+			<h1>Animais</h1>
+
+			<div class="alert alert-danger"
+			     th:if="${mensagemErro}"
+			     th:text="${mensagemErro}"></div>
+			<div class="alert alert-success"
+			     th:if="${mensagemSucesso}"
+			     th:text="${mensagemSucesso}"></div>
+
+			<div>
+				<a th:href="@{/animais/form}"
+				   class="btn btn-primary btn-sm mb-3 float-right">
+					Adicionar Animal
+				</a>
+			</div>
+			<table class="table table-striped">
+				<thead>
+					<tr>
+						<th>Nome</th>
+						<th>Espécie</th>
+						<th>Idade</th>
+						<th>Sexo</th>
+						<th>Adotante</th>
+						<th>Ações</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr th:if="${#lists.isEmpty(animaisList)}">
+						<td colspan="6" class="text-center">Nenhum animal cadastrado.</td>
+					</tr>
+
+					<tr th:each="animal : ${animaisList}">
+						<td th:text="${animal.nome}"></td>
+						<td th:text="${animal.especie}"></td>
+						<td th:text="${animal.idadeFormatada}"></td>
+						<td th:text="${animal.sexo}"></td>
+						<td>
+							<span th:if="${animal.adotante != null}"
+							      th:text="${animal.adotante.nome}"></span>
+							<span th:if="${animal.adotante == null}"
+							      class="badge badge-success">Disponível</span>
+						</td>
+						<td class="text-nowrap">
+							<a class="btn btn-primary btn-sm"
+							   th:href="@{/animais/editar/{id}(id=${animal.id})}">
+								Alterar
+							</a>
+							<form class="d-inline" method="post"
+							      th:action="@{/animais/excluir/{id}(id=${animal.id})}"
+							      onsubmit="return confirm('Deseja excluir este animal?');">
+								<button type="submit" class="btn btn-danger btn-sm">Excluir</button>
+							</form>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			<hr>
+			<a class="btn btn-secondary" th:href="@{/}">
+				Voltar
+			</a>
+		</div>
+
+		<script>
+			setTimeout(function () {
+				$(".alert-success").fadeOut();
+			}, 3000);
+
+			setTimeout(function () {
+				$(".alert-danger").fadeOut();
+			}, 6000);
+		</script>
+	</body>
+</html>
