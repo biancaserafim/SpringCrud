@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+	<div th:replace="cabecalho :: head"></div>
+
+	<title>Crud Manager - Animal</title>
+</head>
+
+<body>
+	<div th:replace="menu :: menu"></div>
+
+	<div class="container my-2">
+		<h2>Animal</h2>
+		<form action="#"
+		      method="POST"
+		      th:action="@{/animais/salvar}"
+		      th:object="${animal}">
+
+			<input type="hidden" th:field="*{id}">
+
+			<div class="mb-4">
+				<input type="text"
+				       placeholder="Nome"
+				       class="form-control col-4"
+				       th:field="*{nome}"
+				       th:errorclass="is-invalid">
+				<small class="text-danger"
+				       th:if="${#fields.hasErrors('nome')}"
+				       th:errors="*{nome}"></small>
+			</div>
+
+			<div class="mb-4">
+				<input type="text"
+				       placeholder="Espécie (ex.: Cachorro, Gato)"
+				       class="form-control col-4"
+				       th:field="*{especie}"
+				       th:errorclass="is-invalid">
+				<small class="text-danger"
+				       th:if="${#fields.hasErrors('especie')}"
+				       th:errors="*{especie}"></small>
+			</div>
+
+			<div class="mb-4">
+				<label class="d-block">Idade</label>
+				<input type="number"
+				       min="1"
+				       max="30"
+				       placeholder="Ex.: 6"
+				       class="form-control col-2 d-inline-block"
+				       th:field="*{idade}"
+				       th:errorclass="is-invalid">
+				<div class="form-check form-check-inline ml-3">
+					<input class="form-check-input" type="radio"
+					       id="unidadeMeses" value="meses"
+					       th:field="*{unidadeIdade}">
+					<label class="form-check-label" for="unidadeMeses">Meses</label>
+				</div>
+				<div class="form-check form-check-inline">
+					<input class="form-check-input" type="radio"
+					       id="unidadeAnos" value="anos"
+					       th:field="*{unidadeIdade}">
+					<label class="form-check-label" for="unidadeAnos">Anos</label>
+				</div>
+				<small class="text-danger d-block"
+				       th:if="${#fields.hasErrors('idade')}"
+				       th:errors="*{idade}"></small>
+				<small class="text-danger d-block"
+				       th:if="${#fields.hasErrors('unidadeIdade')}"
+				       th:errors="*{unidadeIdade}"></small>
+			</div>
+
+			<div class="mb-4">
+				<label class="d-block">Sexo</label>
+				<div class="form-check form-check-inline">
+					<input class="form-check-input" type="radio"
+					       id="sexoMacho" value="Macho"
+					       th:field="*{sexo}">
+					<label class="form-check-label" for="sexoMacho">Macho</label>
+				</div>
+				<div class="form-check form-check-inline">
+					<input class="form-check-input" type="radio"
+					       id="sexoFemea" value="Fêmea"
+					       th:field="*{sexo}">
+					<label class="form-check-label" for="sexoFemea">Fêmea</label>
+				</div>
+				<small class="text-danger d-block"
+				       th:if="${#fields.hasErrors('sexo')}"
+				       th:errors="*{sexo}"></small>
+			</div>
+
+			<div class="mb-4">
+				<label class="d-block">Adotante</label>
+				<select name="adotanteId" class="form-control col-4">
+					<option value="" selected hidden>Selecione o adotante (opcional)</option>
+					<option value="">Nenhum (disponível)</option>
+					<option th:each="a : ${adotantesList}"
+					        th:value="${a.id}"
+					        th:text="${a.nome}"
+					        th:selected="${animal.adotante != null and animal.adotante.id == a.id}">
+					</option>
+				</select>
+			</div>
+
+			<button type="submit" class="btn btn-info col-2">
+				Salvar
+			</button>
+		</form>
+		<hr>
+		<a class="btn btn-secondary" th:href="@{/animais}">
+			Voltar
+		</a>
+	</div>
+
+	<script>
+		$("input, select").on("input change", function () {
+			var campo = $(this).closest(".mb-4");
+			campo.find(".is-invalid").removeClass("is-invalid");
+			campo.find("small.text-danger").hide();
+		});
+	</script>
+</body>
+</html>

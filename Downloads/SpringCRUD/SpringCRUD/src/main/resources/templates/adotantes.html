@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+	<head>
+		<div th:replace="cabecalho :: head"></div>
+
+		<title>Crud Manager - Adotantes</title>
+	</head>
+	<body>
+		<div th:replace="menu :: menu"></div>
+
+		<div class="container my-2">
+			<h1>Adotantes</h1>
+
+			<div class="alert alert-danger"
+			     th:if="${mensagemErro}"
+			     th:text="${mensagemErro}"></div>
+			<div class="alert alert-success"
+			     th:if="${mensagemSucesso}"
+			     th:text="${mensagemSucesso}"></div>
+			<div>
+				<a th:href="@{/adotantes/form}"
+				   class="btn btn-primary btn-sm mb-3 float-right">
+					Adicionar Adotante
+				</a>
+			</div>
+			<table class="table table-striped">
+				<thead>
+					<tr>
+						<th>Nome</th>
+						<th>CPF</th>
+						<th>Telefone</th>
+						<th>E-mail</th>
+						<th>Ações</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr th:if="${#lists.isEmpty(adotantesList)}">
+						<td colspan="5" class="text-center">Nenhum adotante cadastrado.</td>
+					</tr>
+
+					<tr th:each="adotante : ${adotantesList}">
+						<td th:text="${adotante.nome}"></td>
+						<td class="text-nowrap" th:text="${adotante.cpf}"></td>
+						<td class="text-nowrap" th:text="${adotante.telefone}"></td>
+						<td th:text="${adotante.email}"></td>
+						<td class="text-nowrap">
+							<a class="btn btn-primary btn-sm"
+							   th:href="@{/adotantes/editar/{id}(id=${adotante.id})}">
+								Alterar
+							</a>
+							<form class="d-inline" method="post"
+							      th:action="@{/adotantes/excluir/{id}(id=${adotante.id})}"
+							      onsubmit="return confirm('Deseja excluir este adotante?');">
+								<button type="submit" class="btn btn-danger btn-sm">Excluir</button>
+							</form>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			<hr>
+			<a class="btn btn-secondary" th:href="@{/}">
+				Voltar
+			</a>
+		</div>
+
+		<script>
+			setTimeout(function () {
+				$(".alert-success").fadeOut();
+			}, 3000);
+
+			setTimeout(function () {
+				$(".alert-danger").fadeOut();
+			}, 6000);
+		</script>
+	</body>
+</html>

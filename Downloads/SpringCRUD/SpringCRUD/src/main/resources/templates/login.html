@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<div th:replace="cabecalho :: head"></div>
+
+		<title>Crud Manager - Login</title>
+	</head>
+	<body class="bg-light">
+		<div class="container">
+			<div class="row justify-content-center mt-5">
+				<div class="col-md-4">
+					<div class="card">
+						<div class="card-body">
+							<h3 class="card-title text-center mb-4">&#128062; Adoção de Animais</h3>
+
+							<div class="alert alert-danger" th:if="${param.error}">
+								Usuário ou senha inválidos.
+							</div>
+							<div class="alert alert-success" th:if="${param.logout}">
+								Você saiu do sistema.
+							</div>
+
+							<form th:action="@{/login}" method="post">
+								<input type="text"
+								       name="username"
+								       placeholder="Nome do usuário"
+								       class="form-control mb-3"
+								       required
+								       autofocus>
+
+								<input type="password"
+								       name="password"
+								       placeholder="Senha"
+								       class="form-control mb-3"
+								       required>
+
+								<button type="submit" class="btn btn-info btn-block">
+									Entrar
+								</button>
+							</form>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<script>
+			setTimeout(function () {
+				$(".alert-success").fadeOut();
+			}, 3000);
+
+			if (window.history.replaceState) {
+				window.history.replaceState(null, "", window.location.pathname);
+			}
+		</script>
+	</body>
+</html>

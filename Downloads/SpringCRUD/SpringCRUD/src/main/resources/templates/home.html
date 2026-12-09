@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+	<head>
+		<div th:replace="cabecalho :: head"></div>
+
+		<title>Crud Manager - Início</title>
+	</head>
+	<body>
+		<div th:replace="menu :: menu"></div>
+
+		<div class="container my-2">
+						<div class="jumbotron py-4">
+				<h2>
+					Bem-vindo(a), <span th:text="${nomeUsuario}">usuário</span>!
+				</h2>
+				<p class="lead mb-2">Sistema de Adoção de Animais.</p>
+				<hr class="my-3">
+				<p class="mb-0">Use o menu acima para cadastrar animais, adotantes e usuários.</p>
+			</div>
+		</div>
+	</body>
+</html>
